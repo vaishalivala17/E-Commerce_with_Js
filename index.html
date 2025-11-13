@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <!-- Font-Attachment -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Roboto+Slab:wght@100..900&display=swap"
+        rel="stylesheet">
+    <!-- Bootstrap CSS Attachment -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <style>
+        * {
+            margin: 0px;
+            padding: 0px;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Josefin Sans", sans-serif;
+            background-color: #f8f9fa;
+        }
+        img{
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            object-fit: cover;
+        }
+        a{
+            color: #FFF;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-12 d-flex justify-content-lg-center justify-content-between align-items-center m-2">
+                    <div class="col-lg-3 col-3">
+                        <a class="navbar-brand" href="#"><img
+                                src="https://www.logoai.com/uploads/output/2022/01/16/844f6937a6cbf4a3082e133e72f5cf39.jpg?t=1642342849" alt="logo" style="width: 150px; height: 80px;" class="logo"></a>
+                    </div>
+                    <div class="col-lg-6 col-3">
+                        <nav class="navbar navbar-expand-lg">
+                            <div class="container-fluid">
+                                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+                                    aria-expanded="false" aria-label="Toggle navigation">
+                                    <span class="navbar-toggler-icon"></span>
+                                </button>
+                                <div class="collapse navbar-collapse fs-5" id="navbarSupportedContent">
+                                    <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                                        <li class="nav-item me-5">
+                                            <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                        </li>
+                                        <li class="nav-item me-5">
+                                            <a class="nav-link" href="#">About</a>
+                                        </li>
+                                        <li class="nav-item dropdown me-5">
+                                            <a class="nav-link dropdown-toggle" href="#" role="button"
+                                                data-bs-toggle="dropdown" aria-expanded="false">
+                                                Products
+                                            </a>
+                                            <ul class="dropdown-menu">
+                                                <li><a class="dropdown-item" href="#">All Products</a></li>
+                                                <li><a class="dropdown-item" href="#">Left side Products</a></li>
+                                                <li><a class="dropdown-item" href="#">Right side Products</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link">Contact</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                    <div class="col-lg-3 d-none d-md-block">
+                        <form class="d-flex" role="search">
+                            <input class="form-control mx-5 py-2 ps-4" id="search" type="search" placeholder="Search" aria-label="Search" />
+                            <button class="btn btn-outline-success" type="submit">Search</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <main>
+        <div class="container my-5">
+            <h1 class="text-center mb-4 text-muted"> Local Storage CRUD Example</h1>
+
+            <div class="card shadow-sm mb-5">
+                <div class="card-header text-white bg-secondary">
+                    <h5 id="form-title" class="mt-3 fs-3">Add New Product</h5>
+                </div>
+                <div class="card-body">
+                    <form id="productForm" class="fs-5">
+                        <input type="hidden" id="productId" value="">
+
+                        <div class="mb-3">
+                            <label for="productName" class="form-label">Product Name</label>
+                            <input type="text" class="form-control" id="productName" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="productPrice" class="form-label">Price </label>
+                            <input type="number" step="0.01" class="form-control" id="productPrice" required>
+                        </div>
+                        <button type="submit" id="submitBtn" class="btn btn-success me-2">Create Product</button>
+                        <button type="button" id="cancelBtn" class="btn btn-secondary" style="display: none;">Cancel
+                            Edit</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="card shadow">
+                <div class="card-header">
+                    <h4 class="text-muted fs-4 mt-2">Product Inventory</h4>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-striped fs-5">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Price</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="productTableBody">
+                            </tbody>
+                        </table>
+                    </div>
+                    <p id="noProductsMsg" class="text-center text-muted mt-3" style="display: none;">No products found.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </main>
+    <footer>
+        <div class="col-12 bg-secondary p-5">
+            <div class="container">
+                <div class="row">
+                    <div class="col-12 d-flex justify-content-between">
+                        <div class="col-6">
+                            <img src="https://www.logoai.com/uploads/output/2022/01/16/844f6937a6cbf4a3082e133e72f5cf39.jpg?t=1642342849" alt="footer-logo" style="width: 200px; height: 100px;">
+                            <p class="text-white mt-3">Designed and built with all the love in the world by the Bootstrap team with the help of our contributors.</p>
+                        </div>
+                        <div class="col-5 text-white text-end">
+                            <h3>Links</h3>
+                            <div>
+                                <div class="col-12 my-2">
+                                    <a href="#">Home</a>
+                                </div>
+                                <div class="col-12 my-2">
+                                    <a href="#">About</a>
+                                </div>
+                                <div class="col-12 my-2">
+                                    <a href="#">Products</a>
+                                </div>
+                                <div class="col-12 my-2">
+                                    <a href="#">Contact</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JavaScript -->
+    <script src="./JavaScript/script.js"></script>
+</body>
+
+</html>
